@@ -1,0 +1,162 @@
+:root {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #fe8e49;
+  --shadow: 0 20px 50px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Source Sans 3", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  padding: 40px 8vw 80px;
+}
+
+.hero {
+  text-align: center;
+  padding: 40px 0 60px;
+}
+
+.hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.hero p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.form-card h2 { margin-bottom: 16px; }
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input, textarea {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.95rem;
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.info-card h3 { margin-bottom: 12px; }
+
+.info-item {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.icon.blue { background: #e0ecff; color: #2463eb; }
+.icon.purple { background: #f0e6ff; color: #7c3aed; }
+.icon.green { background: #e6f7ea; color: #16a34a; }
+
+.map-card {
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 20px;
+}
+
+.map-icon { font-size: 32px; }
+.map-title { margin-top: 8px; font-weight: 600; }
+.map-sub { color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .content { grid-template-columns: 1fr; }
+}
+
+/* Global consistency overrides */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+:root {
+  --ui-bg: #f5f4f8;
+  --ui-card: #ffffff;
+  --ui-text: #151326;
+  --ui-muted: #6f6b80;
+  --ui-line: #e9e7f1;
+  --ui-primary: #211a4f;
+}
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+}
+.card,
+.form-card,
+.info-card,
+.map-card {
+  border: 1px solid var(--ui-line);
+  box-shadow: 0 12px 28px rgba(20, 17, 49, 0.06);
+}
+button {
+  background: var(--ui-primary);
+  border-radius: 12px;
+}
+.hero p,
+.map-sub,
+.info-item,
+label {
+  color: var(--ui-muted);
+}
+
+/* Final theme override: gray + white + orange */
+:root {
+  --theme-bg: #f3f3f5;
+  --theme-card: #ffffff;
+  --theme-text: #1f1f1f;
+  --theme-muted: #6f6f6f;
+  --theme-line: #d9d9dd;
+  --theme-accent: #fe8e49;
+}
+body { background: var(--theme-bg); color: var(--theme-text); }
+.card, .form-card, .info-card, .map-card { background: var(--theme-card); border-color: var(--theme-line); box-shadow: none; }
+button { background: var(--theme-accent); color: #fff; }
+button:hover { background: #e07d3f; }
+.hero p, .map-sub, .info-item, label { color: var(--theme-muted); }

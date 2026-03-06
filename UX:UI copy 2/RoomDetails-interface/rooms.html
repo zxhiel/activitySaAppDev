@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rooms | Samson Sibs Transient House</title>
+    <link rel="stylesheet" href="rooms.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="page-brand"><img src="../home-interface/logo.png" alt="Samson Sibs logo" /></div>
+        <h1>Transient Details</h1>
+        <p class="subtitle">Samson Sibs Transient House — Studio Unit rates and info</p>
+        <div class="tabs">
+          <div class="tab active" data-tab="browse">Browse Rooms</div>
+          <div class="tab" data-tab="reservations">My Reservations</div>
+          <div class="tab" data-tab="account">My Account</div>
+        </div>
+      </header>
+
+      <section class="browse-controls" id="browseControls">
+        <label>
+          <span>Search</span>
+          <input id="roomSearch" type="text" placeholder="Search room or feature" />
+        </label>
+        <label>
+          <span>Availability</span>
+          <select id="availabilityFilter">
+            <option value="all">All</option>
+            <option value="available">Available</option>
+            <option value="booked">Booked</option>
+          </select>
+        </label>
+        <label>
+          <span>Sort</span>
+          <select id="sortRooms">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low to high</option>
+            <option value="price-desc">Price: High to low</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="cards" id="browseCards">
+        <article class="card">
+          <img src="images/studio-1.jpg" alt="Studio Unit 101" />
+          <div class="card-body">
+            <h2 class="card-title">Studio Unit 101</h2>
+            <p class="meta">2 guests · 22 hours · Check-in 2:00 PM</p>
+            <span class="status available">Available</span>
+            <div class="chips">
+              <span class="chip">Air-conditioned</span>
+              <span class="chip">Fully furnished</span>
+              <span class="chip">Basic kitchen</span>
+            </div>
+            <div class="cta-row">
+              <span class="cta-price">PHP 1,350.00 · 22 hours</span>
+              <button class="cta" type="button" data-room="Studio Unit 101" data-hero="images/studio-1.jpg">View Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/studio-2.jpg" alt="Studio Unit 102" />
+          <div class="card-body">
+            <h2 class="card-title">Studio Unit 102</h2>
+            <p class="meta">2 guests · Check-out 12:00 NN · 22 hours</p>
+            <span class="status booked">Booked</span>
+            <div class="chips">
+              <span class="chip">Studio layout</span>
+              <span class="chip">Basic kitchen</span>
+              <span class="chip">Air-conditioned</span>
+            </div>
+            <div class="cta-row">
+              <span class="cta-price">PHP 1,150.00 · 12 hours</span>
+              <button class="cta" type="button" data-room="Studio Unit 102" data-hero="images/studio-2.jpg">View Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/studio-3.jpg" alt="Studio Unit 201" />
+          <div class="card-body">
+            <h2 class="card-title">Studio Unit 201</h2>
+            <p class="meta">2 guests · 6 to 10 hours available</p>
+            <span class="status available">Available</span>
+            <div class="chips">
+              <span class="chip">Fully furnished</span>
+              <span class="chip">Studio unit</span>
+              <span class="chip">Kitchen equipment</span>
+            </div>
+            <div class="cta-row">
+              <span class="cta-price">PHP 750.00 · 6 hours</span>
+              <button class="cta" type="button" data-room="Studio Unit 201" data-hero="images/studio-3.jpg">View Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/studio-4.jpg" alt="Studio Unit 202" />
+          <div class="card-body">
+            <h2 class="card-title">Studio Unit 202</h2>
+            <p class="meta">2 guests · 22 hours · Check-in 2:00 PM</p>
+            <span class="status booked">Booked</span>
+            <div class="chips">
+              <span class="chip">Air-conditioned</span>
+              <span class="chip">Studio unit</span>
+              <span class="chip">Fully furnished</span>
+            </div>
+            <div class="cta-row">
+              <span class="cta-price">PHP 1,350.00 · 22 hours</span>
+              <button class="cta" type="button" data-room="Studio Unit 202" data-hero="images/studio-4.jpg">View Room</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="details" id="browseDetails">
+        <div class="detail-card availability-card">
+          <div class="availability-head">
+            <h3>Availability Preview</h3>
+            <div>
+              <button id="availabilityPrev" type="button" class="mini-btn">◀</button>
+              <button id="availabilityNext" type="button" class="mini-btn">▶</button>
+            </div>
+          </div>
+          <p id="availabilityMonth" class="meta"></p>
+          <div id="availabilityGrid" class="availability-grid"></div>
+          <p class="availability-legend"><span class="dot available"></span> Available <span class="dot booked"></span> Booked</p>
+        </div>
+
+        <div class="detail-card">
+          <h3>Transient Rates</h3>
+          <p class="meta">RATE: Initial rate for two guests</p>
+          <div class="rate-list">
+            <div class="rate-item"><span>22 hours</span><strong>PHP 1,350.00</strong></div>
+            <div class="rate-item"><span>12 hours</span><strong>PHP 1,150.00</strong></div>
+            <div class="rate-item"><span>10 hours</span><strong>PHP 950.00</strong></div>
+            <div class="rate-item"><span>6 hours</span><strong>PHP 750.00</strong></div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <h3>Initial Rate for Two Guests</h3>
+          <div class="rate-list">
+            <div class="rate-item"><span>PHP 1,350.00</span><strong>22 hrs</strong></div>
+            <div class="rate-item"><span>PHP 1,150.00</span><strong>12 hrs</strong></div>
+            <div class="rate-item"><span>PHP 950.00</span><strong>10 hrs</strong></div>
+            <div class="rate-item"><span>PHP 750.00</span><strong>6 hrs</strong></div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <h3>Extended Stay</h3>
+          <div class="rate-list">
+            <div class="rate-item"><span>4D3N</span><strong>PHP 1,200.00 / night</strong></div>
+            <div class="rate-item"><span>6D5N</span><strong>PHP 1,100.00 / night</strong></div>
+            <div class="rate-item"><span>30 nights (bill excluded)</span><strong>PHP 15,500.00</strong></div>
+            <div class="rate-item"><span>30 nights (all in)</span><strong>PHP 18,500.00</strong></div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <h3>Additionals</h3>
+          <ul class="detail-list">
+            <li>Guest: PHP 150</li>
+            <li>Bed: PHP 200</li>
+            <li>Extra hour: PHP 100</li>
+          </ul>
+        </div>
+
+        <div class="detail-card">
+          <h3>Inclusions / Amenities</h3>
+          <ul class="detail-list">
+            <li>Fully furnished room</li>
+            <li>Air-conditioned unit</li>
+            <li>Basic kitchen equipment</li>
+            <li>Studio unit</li>
+          </ul>
+        </div>
+
+        <div class="detail-card">
+          <h3>Transient Info</h3>
+          <ul class="detail-list">
+            <li>Contact: 0992 678 7419 | 0926 225 5932</li>
+            <li>Location: Purok 1 Brgy Mapalad, Sta Rosa, Nueva Ecija (near Fort Magsaysay Camp)</li>
+            <li>FB Page: Samson Sibs Transient House</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="my-reservations hidden" id="myReservationsSection">
+        <div id="reservationList" class="reservation-list"></div>
+      </section>
+
+      <section class="my-account hidden" id="myAccountSection">
+        <div id="accountCard" class="reservation-list"></div>
+      </section>
+
+      <footer>More info: Please message or call for availability and promos.</footer>
+    </div>
+
+    <div class="modal" id="roomModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" data-close="true" aria-label="Close">×</button>
+        <h2 id="modalTitle" class="modal-title">Studio Unit</h2>
+        <img class="modal-hero" src="images/studio-1.jpg" alt="Room preview" />
+        <div class="modal-thumbs">
+          <img src="images/studio-1.jpg" alt="Room view 1" />
+          <img src="images/studio-2.jpg" alt="Room view 2" />
+          <img src="images/studio-3.jpg" alt="Room view 3" />
+        </div>
+        <div class="modal-info">
+          <div>
+            <h3 class="modal-price">PHP 1,350.00</h3>
+            <p class="modal-location">Purok 1 Brgy Mapalad, Sta Rosa, Nueva Ecija</p>
+          </div>
+          <span class="modal-badge">Featured</span>
+        </div>
+        <div class="modal-stats">
+          <div class="stat"><span class="stat-value">2</span><span class="stat-label">Guests</span></div>
+          <div class="stat"><span class="stat-value">22</span><span class="stat-label">Hours</span></div>
+          <div class="stat"><span class="stat-value">4</span><span class="stat-label">Units</span></div>
+        </div>
+        <div class="modal-actions"><button class="book-btn" type="button">Book This Room</button></div>
+      </div>
+    </div>
+
+    <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
